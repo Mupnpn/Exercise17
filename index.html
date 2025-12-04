@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #5dade2, #3498db);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .green-box {
+            background: #9ccc65;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 15px;
+        }
+
+        .cyan-box {
+            background: #26c6da;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 15px;
+        }
+
+        .gray-box {
+            background: #e0e0e0;
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        .cyan-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .gray-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        /* Mobile layout (width < 720px) */
+        @media (max-width: 719px) {
+            .cyan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gray-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Desktop layout (width >= 720px) */
+        @media (min-width: 720px) {
+            .green-box {
+                height: 200px;
+            }
+
+            .cyan-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cyan-box {
+                height: 150px;
+            }
+
+            .gray-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .gray-box {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="green-box"></div>
+        
+        <div class="cyan-grid">
+            <div class="cyan-box"></div>
+            <div class="cyan-box"></div>
+            <div class="cyan-box"></div>
+        </div>
+        
+        <div class="gray-grid">
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+        </div>
+    </div>
+</body>
+</html>
